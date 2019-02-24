@@ -30,7 +30,7 @@
 - [ ] Affiliate Inactivity Reminders
 - [ ] Partner portal to show commissions
 - [ ] In App Live support chat integration (rocket.chat maybe?)
-- [ ] Site Stripe (like amazon affiliates)
+- [x] Site Stripe (like amazon affiliates)
 
 ## Internationalization
 - [ ] String extraction
