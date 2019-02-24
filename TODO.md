@@ -14,6 +14,7 @@
 
 ### Payments
 - [ ] PayPal Masspay
+- [ ] Stripe Payments
 - [ ] Chargebee
 - [ ] Recurly
 - [ ] Venmo
@@ -42,3 +43,10 @@
 - [ ] Portuguese (pt-Br, pt-Pt)
 - [ ] French
 - [ ] Italian
+
+## GoAffPro Website (Must be Server Side Rendered for SEO - Express + Pug ? Next.js ? )
+- [ ] Landing Page
+- [ ] Directory of ECommerce Marketing Sites
+- [ ] Partner Login and Connect
+- [ ] Ecommerce Quick Integration Wizard
+- [ ] FAQ and Helpdesk (Zendesk ?)
