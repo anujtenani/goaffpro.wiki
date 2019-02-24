@@ -40,3 +40,5 @@
 - [ ] German
 - [ ] Japanese
 - [ ] Portuguese (pt-Br, pt-Pt)
+- [ ] French
+- [ ] Italian
