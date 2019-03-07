@@ -27,12 +27,12 @@
 
 
 ## Features
-- [ ] Analytics, Charts and Reports
+- [x] Analytics, Charts and Reports
 - [ ] Affiliate Inactivity Reminders
 - [ ] Partner portal to show commissions
 - [ ] In App Live support chat integration (rocket.chat maybe?)
 - [x] ~~Site Stripe (like amazon affiliates)~~
-
+- [ ] Leaderboard
 ## Internationalization
 - [ ] String extraction
 - [ ] Spanish
