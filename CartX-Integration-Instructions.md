@@ -1,4 +1,4 @@
-## Embed the following code in the Thank You page of the CartX app 
+## Embed the following code in the Thank You page -> Body section of the CartX app 
 > replace my-storefront-token with your store's public token
 
 
