@@ -22,7 +22,7 @@
         Goaffpro('init', 'my-storefront-token');
         Goaffpro('track-conversion', {
             id: order.id,
-            number: order.name
+            number: order.name,
             total_price: order.total_price,
             subtotal_price: order.subtotal_price,
             total_discounts: order.total_discounts,
