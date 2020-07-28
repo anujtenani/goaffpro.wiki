@@ -14,7 +14,7 @@
             var s = document.createElement('script');
             s.type = 'text/javascript';
             s.async = true;
-            s.src = 'build/client_sdk.js?date='+Date.now();
+            s.src = 'https://static.goaffpro.com/client_sdk.js';
             s.onload = ()=>q.forEach((item)=> Goaffpro.apply(null, item))
             var x = document.getElementsByTagName('script')[0];
             x.parentNode.insertBefore(s, x);
