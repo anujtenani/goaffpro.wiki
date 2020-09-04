@@ -1,13 +1,13 @@
 ## Reference sheet of methods
 
-#### loadScript(src)
+#### async loadScript(src)
 Loads a third party script on the page
 
-#### apiGet(endpoint, queryObject)
+#### async apiGet(endpoint, queryObject)
 
-#### apiPost(endpoint, dataObject)
+#### async apiPost(endpoint, dataObject)
 
-#### apiDel(endpoint)
+#### async apiDel(endpoint)
 
 ### For external requests, use the CORS tunnel (cors-anywhere on npm)
 https://cors.tunnelbee.com/
