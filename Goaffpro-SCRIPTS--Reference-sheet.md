@@ -1,14 +1,32 @@
 ## Reference sheet of methods
 
-#### async loadScript(src)
-Loads a third party script on the page
+### Loading Scripts
+Loading third party libraries in the custom scripts
+* `loadScript(src)`
+* `loadMomentJs()`
+* `loadBigJs()`
 
-#### async apiGet(endpoint, queryObject)
+***
 
-#### async apiPost(endpoint, dataObject)
+### HTTP Clients (instance of axios library)
+* `getApiClient()`
 
-#### async apiDel(endpoint)
+Returns API client loaded with admin credentials to interact with goaffpro admin API
 
-### For external requests, use the CORS tunnel (cors-anywhere on npm)
-https://cors.tunnelbee.com/
+* `getCorsClient()`
+
+Returns AXIOS Http client which can bypass cors restriction
+
+* `getHttpClient()`
+
+Returns AXIOS http client
+
+***
+
+### Helper functions to query admin api
+
+* `apiGet(endpoint, queryObject)`
+* `apiPost(endpoint, dataObject)`
+* `apiDel(endpoint)`
+
 
