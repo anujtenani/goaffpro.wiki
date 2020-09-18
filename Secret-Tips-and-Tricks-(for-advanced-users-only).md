@@ -25,3 +25,7 @@ or you can also use hashlinks
 https://yourstore.com/#noref
 
 If a customer comes to your store using this link, the referral cookies get deleted from his browser and no affiliate gets commission for this sale.
+
+# Zapier webhook to pull affiliate data
+
+[https://zapier.com/developer/public-invite/109290/cfb8a362fbafecb380e5f459cf259b86/](https://zapier.com/developer/public-invite/109290/cfb8a362fbafecb380e5f459cf259b86/)
