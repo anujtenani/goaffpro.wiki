@@ -42,5 +42,6 @@ selectedItemHtml | HTML template to use for selected item (supports mustache tem
 changeBtnText | Text of the change button
 
 ## Tips:
-The widget is a renders just a plain input box. You will need to add the surrounding styles, labels etc. yourselves
+- The widget is a renders just a plain input box. You will need to add the surrounding styles, labels etc. yourselves
+- For shopify, enclose the code in {% raw %} {% endraw %} tags
 
