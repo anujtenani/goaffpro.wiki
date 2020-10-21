@@ -114,7 +114,7 @@ Object
 | Name | Description | Default
 -------|-------------| ----- 
 `period` | The period in which the sale volume is totaled. Supported values `lifetime`,`lastmonth`,`lastquarter`,`yesterday`,`lastweek`,`last2weeks`. | `lifetime`
-
+`filters` | List of filter object to filter the result set before doing the total | -
 ***
 `referralSalesCount`
 
@@ -126,7 +126,7 @@ Object
 | Name | Description | Default
 -------|-------------| ----- 
 `period` | The period in which the sale volume is totaled. Supported values `lastmonth`,`lastquerter`, `alltime`,`yesterday`,`lastweek`,`last2weeks` | `alltime`
-
+`filters` | List of filter object to filter the result set before doing the total | -
 
 ***
 `downlineSalesVolume`
@@ -142,7 +142,23 @@ Object
 `filters` | List of filter object to filter the result set before doing the total | -
 
 ***
+`downlineSalesCount`
+
+The total number of sales made by the affiliate's downlines
+
+### Accepts
+Object
+### Properties
+| Name | Description | Default
+-------|-------------| ----- 
+`period` | The period in which the sale volume is totaled. Supported values `lastmonth`,`lastquerter`, `alltime`, `yesterday` ,`lastweek`, `last2weeks` | `alltime`
+`levels` | Totals sale volumes only for the specified levels. Specify multiple levels as `1,2,3,4,5` etc | All levels 
+`filters` | List of filter object to filter the result set before doing the total | -
+
+
+***
 `ifThenElse`
+
 Checks for all the listed conditions and sets the value when match is found. If no match is found then the default value as per column type is set, or if the default parameter is set, that value is set
 ### Accepts
 Object
@@ -154,6 +170,7 @@ Object
 
 *** 
 `math`
+
 ### Accepts
 String
 
