@@ -23,12 +23,12 @@ To build a plan as above, you write JSON as below
 ```json5
 {
   "schedule":"monthly", // schedule on which the plan will run. This constraints how often the final commission is calculated
-  "id":"a-unique-id", // a unique ID (optional). The system will generate one if not provided
+
   "columns":[ // columns can be thought of as columns in a spreadsheet which compute values, affiliate's tier or ranks on which rewards are given
       {
          "name":"Total sales (last month)", // name of the column. 
-         "key":"totalSales", // a unique key (so the value in this column can be referenced later on)
-         "func":"salesVolume", // a function which derives the value in this column. For a list of available functions and their arguments see below
+         "id":"totalSales", // a unique key (so the value in this column can be referenced later on)
+         "func":"referralSalesVolume", // a function which derives the value in this column. For a list of available functions and their arguments see below
          "args":{ // arguments passed to this function
             "period":"lastmonth"
          }
@@ -58,29 +58,51 @@ To build a plan as above, you write JSON as below
   "compensation":[
      {
         "to":"goldTier", // here we decide who gets this reward. So if the affiliate is in goldTier, they get this reward
-        "rewards":{
-           "type":"cash", //the reward is of type cash
-           "value":"totalSales * 0.20" // and the amount is 20% of total sales
-        }
+        "amount":"totalSales * 0.20"
      },
      {
         "to":"silverTier",
-        "rewards":{
-           "type":"cash",
-           "value":"totalSales * 0.15" // similarly, silver tier gets 15% of total sales as their compensation
-        }
+        "amount":"totalSales * 0.15"
      },
      {
         "to":"bronzeTier",
-        "rewards":{
-           "type":"cash",
-           "value":"totalSales * 0.10" //bronze tier gets 10% of their sales as their compensation
-        }
+         "amount":"totalSales * 0.10"
      }
   ]
 }
 
 ```
+## Description
+The compensation plan has the following top level properties
+
+| Property | Accepts | Description |
+----------|-----|---
+`frequency` | String | The frequency on which the plan is run. Can be `monthly`,`weekly`,`biweekly`,`custom` |
+`columns` | Array | List of columns objects |
+`compensation` | Array | List of compensation object
+
+### Column object
+| Property | Accepts | Required | Notes |
+---- | --- | ---| ---- 
+name | String | YES | The name of this column (shown in data explorer). Maximum length of the string can be 50 characters
+id | String | YES | The ID Of this column. Can only contain letters. (no spaces or special characters)
+func | String | YES | The name of the function to run to build the value of this column
+args | * | YES | The arguments to pass to this function. Depends on the function. See the list of available functions and arguments below
+type | String | NO | The type of this column. Can be `number`, `currency`, `boolean`, `string`. Default is `string`
+
+eg
+```
+{
+  "name":"Total Referral Sales Volume (lastmonth)",
+  "id":"totalSales",
+  "func":"referralSalesVolume",
+  "args":{
+    "period":"lastmonth"
+  },
+  "type":"currency"
+}
+```
+
 
 ## Available functions
 `referralSalesVolume`
@@ -104,7 +126,7 @@ Object
 | Name | Description | Default
 -------|-------------| ----- 
 `period` | The period in which the sale volume is totaled. Supported values `lastmonth`,`lastquerter`, `alltime`,`yesterday`,`lastweek`,`last2weeks` | `alltime`
-`type` | Type of sales to count. Supported values `personal`,`referral`,`any` | `any` 
+
 
 ***
 `downlineSalesVolume`
@@ -121,3 +143,45 @@ Object
 
 ***
 `ifThenElse`
+Checks for all the listed conditions and sets the value when match is found. If no match is found then the default value as per column type is set, or if the default parameter is set, that value is set
+### Accepts
+Object
+### Properties
+| Name | Description | Default
+-------|-------------| ----- 
+`conditions` | An array of tests to run | -
+`default` | Default value if no conditions are matched | Determined by column type. eg. for column type currency or number, the default value is set as 0
+
+*** 
+`math`
+### Accepts
+String
+
+The expression can be a regular math expression using any previous properties built by columns
+eg.
+```
+{
+  "func":"math",
+  "args":"totalSales * 0.5",
+  "type":"currency",
+  "id":"halfOfTotalSales",
+  "name":"50% of total sales"
+}
+
+```
+
+## Compensation Object
+Gives the compensation to the affiliate
+| Property | Accepts | Required | Notes |
+---- | --- | ---| ---- 
+to | String | YES | Whom to give compensation to. Can contain expressions
+amount | String | YES | The amount to give as compensation. Can contain expressions
+
+eg. 
+Give a compensation of 10% to an affiliate is his total sales > 800
+```
+{
+  "to":"totalSales > 800",
+  "amount":"totalSales * 0.10"
+}
+
