@@ -22,8 +22,7 @@ To build a plan as above, you write JSON as below
 
 ```json5
 {
-  "schedule":"monthly", // schedule on which the plan will run. This constraints how often the final commission is calculated
-
+  "frequency":"monthly", // schedule on which the plan will run. This constraints how often the final commission is calculated
   "columns":[ // columns can be thought of as columns in a spreadsheet which compute values, affiliate's tier or ranks on which rewards are given
       {
          "name":"Total sales (last month)", // name of the column. 
@@ -37,19 +36,19 @@ To build a plan as above, you write JSON as below
 
       {
          "name":"Bronze Tier",
-         "key":"bronzeTier",
+         "id":"bronzeTier",
          "func":"math",
          "args":"totalSales < 100" // the affiliate is in bronze tier if total sales are less than 100
       },
       {
          "name":"Silver Tier",
-         "key":"silverTier",
+         "id":"silverTier",
          "func":"math",
          "args":"totalSales >= 100 and totalSales < 500" // they are in silver tier if sales are between 100 and 500
       },
      {
          "name":"Gold Tier",
-         "key":"goldTier",
+         "id":"goldTier",
          "func":"math",
          "args":"totalSales > 500" // they are in gold tier if sales are over $500
       }
@@ -65,7 +64,7 @@ To build a plan as above, you write JSON as below
         "amount":"totalSales * 0.15"
      },
      {
-        "to":"bronzeTier",
+         "to":"bronzeTier",
          "amount":"totalSales * 0.10"
      }
   ]
