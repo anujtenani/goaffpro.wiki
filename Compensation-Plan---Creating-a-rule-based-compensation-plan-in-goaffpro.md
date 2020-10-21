@@ -74,20 +74,22 @@ To build a plan as above, you write JSON as below
 ## Description
 The compensation plan has the following top level properties
 
-| Property | Accepts | Description |
-----------|-----|---
-`frequency` | String | The frequency on which the plan is run. Can be `monthly`,`weekly`,`biweekly`,`custom` |
-`columns` | Array | List of columns objects |
-`compensation` | Array | List of compensation object
+| Property | Accepts | Required | Description |
+----------|-----|---| ---
+`frequency` | String | ✅  | The frequency on which the plan is run. Can be `monthly`,`weekly`,`biweekly`,`custom` |
+`columns` | Array | ✅  |List of columns objects |
+`compensation` | Array |  	❌ | List of compensation object
+`reports` | Array |  	❌  |List of reports object. This is only required if you want to generate aggregate reports. eg. No of affiliates with total sales > 500 etc.
+`template` | Array |  	❌  | List of template object to be used for displaying projection data
 
 ### Column object
 | Property | Accepts | Required | Notes |
 ---- | --- | ---| ---- 
-name | String | YES | The name of this column (shown in data explorer). Maximum length of the string can be 50 characters
-id | String | YES | The ID Of this column. Can only contain letters. (no spaces or special characters)
-func | String | YES | The name of the function to run to build the value of this column
-args | * | YES | The arguments to pass to this function. Depends on the function. See the list of available functions and arguments below
-type | String | NO | The type of this column. Can be `number`, `currency`, `boolean`, `string`. Default is `string`
+name | String |  ✅ | The name of this column (shown in data explorer). Maximum length of the string can be 50 characters
+id | String | ✅  | The ID Of this column. Can only contain letters. (no spaces or special characters)
+func | String | ✅  | The name of the function to run to build the value of this column
+args | * | ✅  | The arguments to pass to this function. Depends on the function. See the list of available functions and arguments below
+type | String |  	❌ | The type of this column. Can be `number`, `currency`, `boolean`, `string`. Default is `string`
 
 eg
 ```
@@ -190,8 +192,8 @@ eg.
 Gives the compensation to the affiliate
 | Property | Accepts | Required | Notes |
 ---- | --- | ---| ---- 
-to | String | YES | Whom to give compensation to. Can contain expressions
-amount | String | YES | The amount to give as compensation. Can contain expressions
+to | String | ✅  | Whom to give compensation to. Can contain expressions
+amount | String | ✅  | The amount to give as compensation. Can contain expressions
 
 eg. 
 Give a compensation of 10% to an affiliate is his total sales > 800
@@ -201,13 +203,42 @@ Give a compensation of 10% to an affiliate is his total sales > 800
   "amount":"totalSales * 0.10"
 }
 ```
+
+## Reports Object
+Generates reports for admins
+| Property | Accepts | Required | Notes |
+---- | --- | ---| ---- 
+func | String | ✅  | The function to apply. Can be `sum`, `count`, `math`
+name | String | ✅  | The name of the report column
+id | String | ✅  | The id for this report value. Can be used for report template
+args | String | ✅  The argument for the function
+
+### Available functions
+`sum`
+#### Accepts
+Object
+#### Arguments
+
+| Property | Accepts | Required | Notes |
+---- | --- | ---| ---- 
+column | String | ✅  | The column to do the summation on
+
+`count`
+#### Accepts
+Object
+#### Arguments
+
+| Property | Accepts | Required | Notes |
+---- | --- | ---| ---- 
+column | String | ✅  | The column to do the count on
+
 ## Filter object
 To filter the data set before doing computation
 | Property | Accepts | Required | Default | Notes
 ---- | --- | --- | --- | ---
-column | String | YES | - | The column to filter on
-compare | String | NO | = | The comparator. Can be one of `=`,`<`,`>`,`>=`,`<=`,`in`,`between`,`startsWith`,`endsWith`,`match`
-value | String | NO |  | The value to compare the column with
+column | String | ✅  | - | The column to filter on
+compare | String |  	❌ | = | The comparator. Can be one of `=`,`<`,`>`,`>=`,`<=`,`in`,`between`,`startsWith`,`endsWith`,`match`
+value | String |  	❌ |  | The value to compare the column with
 
 eg. 
 
