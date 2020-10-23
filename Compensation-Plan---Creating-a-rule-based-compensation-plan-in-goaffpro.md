@@ -237,7 +237,7 @@ To filter the data set before doing computation
 | Property | Accepts | Required | Default | Notes
 ---- | --- | --- | --- | ---
 column | String | ✅  | - | The column to filter on
-compare | String |  	❌ | = | The comparator. Can be one of `=`,`<`,`>`,`>=`,`<=`,`in`,`between`,`startsWith`,`endsWith`,`match`
+compare | String |  	❌ | = | The comparator. Can be one of `=`,`!=`,`<`,`>`,`>=`,`<=`,`in`,`between`,`startsWith`,`endsWith`,`match`
 value | String |  	❌ |  | The value to compare the column with
 
 eg. 
