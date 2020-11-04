@@ -187,7 +187,7 @@ Object
   "id":"rank",
   "name":"Rank"
 }
-
+```
 The conditions can in any of the following format
 
 Pair - an array with two entries. The first entry is evaluated and if the result is true, the value is set
@@ -320,4 +320,10 @@ OR
 
 ```
 "subtotal >= 100"
+```
+
+OR
+
+```
+"isactive" // any boolean value to compare can be written singly
 ```
