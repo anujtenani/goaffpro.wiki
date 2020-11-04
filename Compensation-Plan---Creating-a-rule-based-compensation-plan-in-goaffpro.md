@@ -90,6 +90,7 @@ id | String | ✅  | The ID Of this column. Can only contain letters. (no spaces
 func | String | ✅  | The name of the function to run to build the value of this column
 args | * | ✅  | The arguments to pass to this function. Depends on the function. See the list of available functions and arguments below
 type | String |  	❌ | The type of this column. Can be `number`, `currency`, `boolean`, `string`. Default is `string`
+show | Boolean | ❌ | Should this column be shown in the data explorer. Default is true
 
 eg
 ```
