@@ -242,8 +242,8 @@ eg.
 Gives the compensation to the affiliate
 | Property | Accepts | Required | Notes |
 ---- | --- | ---| ---- 
-to | String | ✅  | Whom to give compensation to. Can contain expressions
-amount | String | ✅  | The amount to give as compensation. Can contain expressions
+to | String | ✅  | Whom to give compensation to. Can contain expressions. If not set, then the amount is rewarded to every affiliate.
+amount | String | ✅  | The amount to give as compensation. Can contain expressions.
 
 eg. 
 Give a compensation of 10% to an affiliate is his total sales > 800
