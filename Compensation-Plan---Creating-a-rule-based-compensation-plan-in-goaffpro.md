@@ -195,6 +195,7 @@ Pair - an array with two entries. The first entry is evaluated and if the result
 
 Object - an object in the format { if : "expression to evaluate", "then":"value to set"}
 
+The value is automatically evaluated if the column type is set to boolean, number or currency
 *** 
 `math`
 
