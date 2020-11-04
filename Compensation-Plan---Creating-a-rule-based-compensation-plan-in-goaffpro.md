@@ -169,6 +169,31 @@ Object
 `conditions` | An array of tests to run | -
 `default` | Default value if no conditions are matched | Determined by column type. eg. for column type currency or number, the default value is set as 0
 
+```
+{
+  "func":"ifThenElse",
+  "args": {
+   conditions: {
+     ['ps > 500',1],
+     ['ps > 200',2],
+     {
+       "if:"ps > 100",
+       "then":3
+     },
+     4, // the default value (optional), otherwise the default value is determined by column type or if the default is set in the args
+   }
+  }
+  "type":"number",
+  "id":"rank",
+  "name":"Rank"
+}
+
+The conditions can in any of the following format
+
+Pair - an array with two entries. The first entry is evaluated and if the result is true, the value is set
+
+Object - an object in the format { if : "expression to evaluate", "then":"value to set"}
+
 *** 
 `math`
 
@@ -186,7 +211,31 @@ eg.
   "name":"50% of total sales"
 }
 
+***
 ```
+`downlineCount`
+
+### Accepts
+Object
+
+### Properties
+| Name | Description | Default
+-------|-------------| ----- 
+`filters` | A filter object to filter the count | -
+
+eg.
+```
+{
+  "func":"downlineCount",
+  "args":{
+    "filters":["ps > 100", "rank = 1"]
+  },
+  "type":"number",
+  "id":"dCount",
+  "name":"Downlines where personal sales > 100"
+}
+```
+
 
 ## Compensation Object
 Gives the compensation to the affiliate
