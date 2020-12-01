@@ -23,9 +23,9 @@ eg.
 ```html
 <!-- goaffpro picker display -->
 <select id="goaffpro-picker">
- <option value="jdoe">John doe</option
- <option value="jane">Jane doe</option
- <option value="referralcode">Affiliate's name or anything here</option
+ <option value="jdoe">John doe</option>
+ <option value="jane">Jane doe</option>
+ <option value="referralcode">Affiliate's name or anything here</option>
 </select>
 <!-- goaffpro picker script -->
 <script type="text/javascript">
