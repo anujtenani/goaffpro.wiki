@@ -1,8 +1,8 @@
 Normally, if you have enabled Customer affiliate connect option in the Settings -> Extras tab, the affiliate's are connected to their customers once the customer places the order
 
-however, if you wish for the customer to be connected to the affiliate as soon as the customer signs up, then, you need to embed the following code in your theme -> layout.liquid file in Shopify
+however, if you wish for the customer to be connected to the affiliate as soon as the customer signs up, then, you need to embed the following code in your theme -> `theme.liquid` file in Shopify
 
-Replace `X-GOAFFPRO-PUBLIC-TOKEN` with the token from Settings -> Advanced Settings tab -> API Keys section
+Replace `X-GOAFFPRO-PUBLIC-TOKEN` with the token from `Settings` -> `Advanced Settings` tab -> `API Keys` section
 
 ```html
 <script type="text/javascript">
