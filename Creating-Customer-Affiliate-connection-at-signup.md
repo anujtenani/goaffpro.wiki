@@ -4,8 +4,8 @@ however, if you wish for the customer to be connected to the affiliate as soon a
 
 Replace `X-GOAFFPRO-PUBLIC-TOKEN` with the token from Settings -> Advanced Settings tab -> API Keys section
 
-```
-<script>
+```html
+<script type="text/javascript">
     {% if customer != nil and customer.has_account %}
       {% assign hash = customer.email | hmac_sha256: "X-GOAFFPRO-PUBLIC-TOKEN" %}
       window.GFPConnect = {
@@ -14,9 +14,9 @@ Replace `X-GOAFFPRO-PUBLIC-TOKEN` with the token from Settings -> Advanced Setti
           email: "{{ customer.email }}",
           first_name: "{{ customer.first_name }}",
           last_name:"{{ customer.last_name}}",
-          hash: "{{ hash }}",
-        },
-      };
+          hash: "{{ hash }}"
+        }
+      }
     {% endif %}
 </script>
 ```
