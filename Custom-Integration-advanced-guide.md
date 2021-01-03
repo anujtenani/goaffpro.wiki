@@ -64,7 +64,7 @@ goaffproTrackConversion(goaffproOrder);
 ```
 
 ## REST JSON File (Draft Spec)
-REST JSON file a simple JSON definition file which you can set in your store to have the app communicate with your back-end with simple HTTP calls.
+REST JSON file a simple JSON definition file which you can set in your store to have the app communicate with your back-end with simple HTTP calls. This file enables the app to do a number of functions like automatically create discount codes for affiliates when they signup, allows admins to set commission rates depending on products etc.
 
 
 ```json5
