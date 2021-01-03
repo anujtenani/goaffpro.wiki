@@ -1,8 +1,36 @@
-## Goaffpro conversion tracking with complete order schema
+# Basic integration
+1. [Login](https://goaffpro.com/login?redirect=merchant) (or [sign up](https://goaffpro.com/signup?redirect=merchant)) on the goaffpro platform.
+2. Click add a store to create a new store account
+3. Integrate the code provided on the relevant pages
+
+Basic integration requires that you add the code at two places in your e-commerce store
+1. The `general tracking code` which needs to be added to ALL PAGES of your store. Generally this is added in the header section before the closing `</head>` tag. The tracking code looks something like below
+
+```html
+<script type="text/javascript" src="https://api.goaffpro.com/loader.js?shop=your-unique-store-public-key"></script>
+```
+The aforementioned script automatically keeps track of your affiliate's links
+
+
+2. The `conversion tracking code` which needs to be added to the CONVERSION EVENT or the ORDER THANK YOU PAGE of your e-commerce store. Add this code AFTER the `general tracking code`. 
+```html
+<script type="text/javascript">
+var goaffproOrder = {
+   number:'#1001',
+   total:1000
+}
+goaffproTrackConversion(goaffproOrder)
+</script>
+
+```
+
+# Advanced Integration
+
+### Extended Order schema for conversion tracking
 
 ```javascript
 var goaffproOrder = {
-    id:'1001', // the internal order ID of your system (useful if you are using RPC JSON file)
+    id:'1001', // the internal order ID of your system (useful if you are using REST JSON file)
     number:'#1001', // human readable order number displayed to the admins
     total: 1000, // the order total (the final amount that the customer paid)
     subtotal: 850, // order subtotal (order total minus shipping and taxes)
@@ -25,7 +53,7 @@ var goaffproOrder = {
             quantity:2, //total quantities sold
             price: 450,
             sku:'PD-110-1', //product SKU
-            product_id: '21413232', // Internal product ID (used if you are using RPC JSON FILE)
+            product_id: '21413232', // Internal product ID (used if you are using REST JSON FILE)
             tax: 0, // tax charged on this product. USE this only if the product price has VAT included in the price
             discount: 50, // total discount received by the customer on this product. In this case, the customer got $25 discount per item.
         }
@@ -35,8 +63,113 @@ var goaffproOrder = {
 goaffproTrackConversion(goaffproOrder);
 ```
 
-## RPC JSON File
-RPC JSON file a simple JSON definition file which you can set in your store to have the app communicate with your backend with simple HTTP calls.
+## REST JSON File (Draft Spec)
+REST JSON file a simple JSON definition file which you can set in your store to have the app communicate with your back-end with simple HTTP calls.
 
 
+```json5
+{
+    base:{
+        url:"https://api.goaffpro.com", // the base endpoint
+        auth:{ // if you have a basic auth on the endpoints
+            username:"abc",
+            password:"xyz"
+        },
+        headers:{ // or if you want to secure the endpoint with any custom header
+            Authorization: "some token here perhaps"
+        }
+    },
+    getOrders:{
+        /**
+         * The output returned by this endpoint must be in the following format
+         * {
+         *     "orders":[
+         *     {
+         *         "id": "1001", // internal order id of the system
+         *         "number": "#1001" // human readable number of the system
+         *     }]
+         * }
+         */
+        url:'/orders?after={{ after }}'
+    },
+    getOrder:{
+        /**
+         * The output returned by this endpoint must be the extended order schema.
+         */
+        url:'/order/{{ id }}'
+    },
+    createDiscountCode:{
+        /**
+         * Sends the coupon code be created as a JSON body
+         * {
+         *     code:'XYZ',
+         *     discount_value:10,
+         *     discount_type:'percentage',
+         * }
+         */
+        url:'/coupons',
+        method:'post',
+    },
+    deleteDiscountCode:{
+        /**
+         * Sends the coupon code be created as a JSON body
+         */
+        url:'/coupons/{{ coupon_code }}',
+        method:'delete'
+    },
+    getProducts:{
+        /**
+         * @output
+         * Must be in the format
+         * {
+         *     products:[
+         *         {
+         *             id:'product id',
+         *             name:'name of the product',
+         *             variants:[
+         *                 {
+         *                     id:'variant id',
+         *                     name:'name of variant'
+         *                 }
+         *             ]
+         *         }
+         *     ]
+         * }
+         *
+         */
+        url:'/products?search={{keyword}}',
+        method:'get'
+    },
+    getCategories:{
+        /**
+         * @output
+         * {
+         *     categories:[
+         *         {
+         *             id:'category id',
+         *             name:'name of the category'
+         *         }
+         *     ]
+         * }
+         */
+        url:'/categories?search={{keyword}}',
+    },
+    getProductsInCategory:{
+        /**
+         * @output
+         * {
+         *     productIds:[
+         *        'Product Id 1',
+         *        'Product Id 2',
+         *        'Product Id 3'
+         *     ]
+         * }
+         */
+        url:'/productsInCategory?category_id={{category_id}}'
+    }
+
+}
+
+
+```
 
