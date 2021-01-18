@@ -57,7 +57,8 @@ var goaffproOrder = {
             tax: 0, // tax charged on this product. USE this only if the product price has VAT included in the price
             discount: 50, // total discount received by the customer on this product. In this case, the customer got $25 discount per item.
         }
-    ]
+    ],
+   status:"approved"
 }
 
 goaffproTrackConversion(goaffproOrder);
