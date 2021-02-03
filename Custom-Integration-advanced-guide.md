@@ -1,6 +1,6 @@
 # Basic integration
 1. [Login](https://goaffpro.com/login?redirect=merchant) (or [sign up](https://goaffpro.com/signup?redirect=merchant)) on the goaffpro platform.
-2. Click add a store to create a new store account
+2. Click **Add a Store** to create a new store account. Choose **SDK** as the platform method
 3. Integrate the code provided on the relevant pages
 
 Basic integration requires that you add the code at two places in your e-commerce store
