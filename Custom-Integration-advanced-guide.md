@@ -63,6 +63,19 @@ var goaffproOrder = {
 
 goaffproTrackConversion(goaffproOrder);
 ```
+### Securing payload
+You can also send encrypt the payload before you send it to `goaffproTrackConversion()` function. Turn on Secure Payloads in the Settings -> SDK Settings tab of the admin dashboard
+![](https://i.imgur.com/hN8ZNLY.gif)
+
+You will receive a `Payload Secret Key`. You can then encode the `goaffproOrder` object **server side** as a JSON Web Token and then call the `goaffproTrackConversion` function
+
+```javascript
+var goaffproOrder = "eyJhbGciOiJIUzI1NiJ9.ewogICBudW1iZXI6JyMxMDAx..."
+goaffproTrackConversion(goaffproOrder)
+```
+
+The goaffproOrder object is encoded as a JSON Web Token with HS256 (HMAC) Algorithm. For more details about JSON Web Token and compatible libraries, see https://jwt.io
+
 
 ## REST JSON File (Draft Spec)
 REST JSON file a simple JSON definition file which you can set in your store to have the app communicate with your back-end with simple HTTP calls. This file enables the app to do a number of functions like automatically create discount codes for affiliates when they signup, allows admins to set commission rates depending on products etc.
