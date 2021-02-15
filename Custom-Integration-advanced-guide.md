@@ -79,12 +79,12 @@ The goaffproOrder object is encoded as a JSON Web Token with HS256 (HMAC) Algori
 ### Dynamic loading
 To load the script dynamically (i.e. without the script tag) you can use the following function in place of `<script type="text/javascrip...></script>`
 ```javascript
-function() {
+(function() {
     var elem = document.createElement("script");
     elem.type = "application/javascript";
     elem.src = "https://api.goaffpro.com/loader.js?shop=your-unique-store-public-key";
     document.body.appendChild(elem);
-}
+})();
 ```
 
 ## REST JSON File (Draft Spec)
