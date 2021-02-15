@@ -76,6 +76,16 @@ goaffproTrackConversion(goaffproOrder)
 
 The goaffproOrder object is encoded as a JSON Web Token with HS256 (HMAC) Algorithm. For more details about JSON Web Token and compatible libraries, see https://jwt.io
 
+### Dynamic loading
+To load the script dynamically (i.e. without the script tag) you can use the following function in place of `<script type="text/javascrip...></script>`
+```
+function() {
+    var elem = document.createElement("script");
+    elem.type = "application/javascript";
+    elem.src = "https://api.goaffpro.com/loader.js?shop=your-unique-store-public-key";
+    document.body.appendChild(elem);
+}
+```
 
 ## REST JSON File (Draft Spec)
 REST JSON file a simple JSON definition file which you can set in your store to have the app communicate with your back-end with simple HTTP calls. This file enables the app to do a number of functions like automatically create discount codes for affiliates when they signup, allows admins to set commission rates depending on products etc.
@@ -183,7 +193,5 @@ REST JSON file a simple JSON definition file which you can set in your store to 
     }
 
 }
-
-
 ```
 
