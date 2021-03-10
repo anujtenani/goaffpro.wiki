@@ -101,8 +101,8 @@ REST JSON file a simple JSON definition file which you can set in your store to 
     base:{ // these are base configuration of http client which are merged with each function request to simplify the function calls
         url:"https://yourserverapi.com/baseendpoint", // the base endpoint
         auth :{ // if your endpoint is secured with HTTP basic auth
-            username:'admin',
-            password:'password'
+            // username:'admin',
+           // password:'password'
         },
         headers:{ // or if it is secured with any custom header or if you want to send a custom header
             // Authorization: "Bearer goaffpro"
