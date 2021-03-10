@@ -98,37 +98,42 @@ REST JSON file a simple JSON definition file which you can set in your store to 
 
 ```json5
 {
-    base:{
-        url:"https://api.goaffpro.com", // the base endpoint
-        auth:{ // if you have a basic auth on the endpoints
-            username:"abc",
-            password:"xyz"
+    base:{ // these are base configuration of http client which are merged with each function request to simplify the function calls
+        url:"https://yourserverapi.com/baseendpoint", // the base endpoint
+        auth :{ // if your endpoint is secured with HTTP basic auth
+            username:'admin',
+            password:'password'
         },
-        headers:{ // or if you want to secure the endpoint with any custom header
-            Authorization: "some token here perhaps"
-        }
+        headers:{ // or if it is secured with any custom header or if you want to send a custom header
+            // Authorization: "Bearer goaffpro"
+        },
     },
     getOrders:{
         /**
+         * This function is used for "Add a sale" option. Sales -> All sales tab -> Create a new sale option
+         * 
+         * before the the timeperiod which can be chosen by the affiliate to retrieve orders before a date. before is optional and only
+         * passed if the user chooses the filter
          * The output returned by this endpoint must be in the following format
-         * {
-         *     "orders":[
+         * [
          *     {
          *         "id": "1001", // internal order id of the system
          *         "number": "#1001" // human readable number of the system
-         *     }]
-         * }
+         *     }
+         * ]
          */
-        url:'/orders?after={{ after }}'
+        url:'/orders?before={{ before }}'
     },
     getOrder:{
         /**
-         * The output returned by this endpoint must be the extended order schema.
+         * This function is used for "Add a sale" option. Sales -> All sales tab -> Create a new sale option
+         * The output returned by this endpoint must be the basic or the extended order schema.
          */
         url:'/order/{{ id }}'
     },
     createDiscountCode:{
         /**
+         * This function is used for creating the automatic coupon code when the affiliat signs up
          * Sends the coupon code be created as a JSON body
          * {
          *     code:'XYZ',
@@ -141,62 +146,67 @@ REST JSON file a simple JSON definition file which you can set in your store to 
     },
     deleteDiscountCode:{
         /**
+         * This function is used to delete the created discount code when the affiliate is deleted OR when the affiliate updates their discount code
+         * or when the admin deletes the discount code in the Coupons page of the app
          * Sends the coupon code be created as a JSON body
          */
-        url:'/coupons/{{ coupon_code }}',
+        url:'/coupons/{{ code }}',
         method:'delete'
     },
     getProducts:{
         /**
-         * @output
-         * Must be in the format
-         * {
-         *     products:[
-         *         {
-         *             id:'product id',
-         *             name:'name of the product',
-         *             variants:[
-         *                 {
-         *                     id:'variant id',
-         *                     name:'name of variant'
-         *                 }
-         *             ]
-         *         }
-         *     ]
-         * }
-         *
+         * This function is used in the product based commissions (Commissions page -> New product commission option)
+         * @output Array
+         * Must be in the format.
+         * [
+         *  { 
+         *    id:'product id', // this is used to match the product ID in the order line items data
+         *    name:'name of the product', // this is just to display the product name to the admins
+         *  }
+         * ]
          */
         url:'/products?search={{keyword}}',
         method:'get'
     },
     getCategories:{
         /**
-         * @output
-         * {
-         *     categories:[
-         *         {
-         *             id:'category id',
-         *             name:'name of the category'
-         *         }
-         *     ]
-         * }
+         * This function is used in setting the collection based commissions (Commissions page -> New collection commission)
+         * @output Array
+         * [
+         *  {
+         *    id:'category id',
+         *    name:'name of the category'
+         *  }
+         * ]
          */
         url:'/categories?search={{keyword}}',
     },
     getProductsInCategory:{
         /**
-         * @output
-         * {
-         *     productIds:[
-         *        'Product Id 1',
-         *        'Product Id 2',
-         *        'Product Id 3'
-         *     ]
-         * }
+         * This function is used in setting the collection based commissions (Commissions page -> Collections section -> Sync all)
+         * @output Array
+         * [
+         *   'Product Id 1',
+         *   'Product Id 2',
+         *   'Product Id 3'
+         * ]
          */
         url:'/productsInCategory?category_id={{category_id}}'
+    },
+  	searchCustomers:{
+        /** 
+         * This function is used for customer-affiliate connect option.
+         * @output Array
+         * [
+         *  {
+         *    "id":"customer_id",
+         *	  "email":"email address of the customer",
+         *	  "name":"name of this customer"
+         *	}
+         * ]
+         */
+      url:'/searchCustomers?search={{keyword}}'
     }
-
 }
 ```
 
