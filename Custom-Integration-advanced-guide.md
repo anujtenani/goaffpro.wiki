@@ -38,7 +38,7 @@ var goaffproOrder = {
     tax: 100, // the tax charged on the order
     shipping: 50,  // the shipping charged on the order
     currency:'USD', //ISO-4217 three letter currency code of the order
-
+    date: '2021-04-27T17:06:55.450Z',
     customer: { // customer details
         first_name:'John',
         last_name:'Doe',
