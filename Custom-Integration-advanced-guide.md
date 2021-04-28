@@ -58,7 +58,7 @@ var goaffproOrder = {
             discount: 50, // total discount received by the customer on this product. In this case, the customer got $25 discount per item.
         }
     ],
-   status:"approved"
+   status:"approved",
    commission: 45, // (not recommended) specify the commission to be given for this order
 }
 
