@@ -59,6 +59,7 @@ var goaffproOrder = {
         }
     ],
    status:"approved"
+   commission: 45, // (not recommended) specify the commission to be given for this order
 }
 
 goaffproTrackConversion(goaffproOrder);
