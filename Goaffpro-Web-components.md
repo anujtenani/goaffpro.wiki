@@ -1,4 +1,3 @@
-# Goaffpro affiliate web components
 This library loads the necessary components to display affiliate information on your storefront or any other HTML page
 
 ## Usage
