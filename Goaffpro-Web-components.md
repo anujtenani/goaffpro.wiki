@@ -72,6 +72,15 @@ Available properties
 | last_name | The last name of the affiliate
 | company_name  | The company name of the affiliate
 
+
+This component also fires a `goaffpro-ref-cookie` custom event when the referral cookie is selected with the event detail having the selected referral value. You can listen for this event as 
+
+```javascript
+window.addEventListener('goaffpro-ref-cookie', function(event){
+  console.log('The referral cookie is', event.detail)
+})
+```
+
 ---
 
 ### Affiliate photo component
