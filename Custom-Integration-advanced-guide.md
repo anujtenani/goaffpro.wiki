@@ -211,4 +211,17 @@ REST JSON file a simple JSON definition file which you can set in your store to 
     }
 }
 ```
+### Custom SDK Integration for supported platforms
+The following code allows you to send order data for platforms where API integration is available. Ensure that the goaffpro SDK (see Step 1 of Basic Integration above) is loaded before the function call is made
+```html
+<script type="text/javascript">
+goaffproTrackConversion('order_id')
+</script>
+```
 
+In case ORDER ID from store platform API is not available. The `last_order` can be sent as order ID to attribute the last received order from the store for conversion
+```
+<script type="text/javascript">
+goaffproTrackConversion('last_order')
+</script>
+```
