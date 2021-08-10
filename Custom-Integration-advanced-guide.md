@@ -24,6 +24,12 @@ goaffproTrackConversion(goaffproOrder)
 
 ```
 
+See example code for
+* [Thrive cart](https://github.com/anujtenani/goaffpro/wiki/Thrive-cart-integration-with-Goaffpro-SDK-tracking)
+* [3d Cart](https://github.com/anujtenani/goaffpro/wiki/3d-Cart-Conversion-Tracking-code)
+
+
+
 # Advanced Integration
 
 ### Extended Order schema for conversion tracking
@@ -64,7 +70,9 @@ var goaffproOrder = {
 }
 
 goaffproTrackConversion(goaffproOrder);
-```
+``` 
+
+
 ### Securing payload
 You can also send encrypt the payload before you send it to `goaffproTrackConversion()` function. Turn on Secure Payloads in the Settings -> SDK Settings tab of the admin dashboard
 ![](https://i.imgur.com/hN8ZNLY.gif)
