@@ -5,7 +5,7 @@ Add the following code in your store header area
 ```html
 <script type="text/javascript" src="https://api.goaffpro.com/loader.js?shop=your-unique-store-public-key"></script>
 ```
-Please make sure you repleace the `your-unique-store-public-key` with your public key from your account
+Please make sure you replace the `your-unique-store-public-key` with your public key from your account. Also see Settings -> Advanced Settings tab -> Third party tracking section
 
 
 ### Step 2
