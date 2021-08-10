@@ -6,6 +6,6 @@
         subtotal: [ordersubtotal]
     }
     goaffproTrackConversion(goaffproOrder);
-    </script>
+</script>
 ```
 
