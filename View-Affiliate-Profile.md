@@ -12,13 +12,13 @@ In the **Commissions** tab, you can set up commissions for this affiliate.
 
 ![](https://creatives.goaffpro.com/6853/1633935935510.png)
 
-Here, you can set up product, collection and fixed commissions for the affiliate.
+Here, you can set up the product, collection, and fixed commissions for the affiliate.
 
 ![](https://creatives.goaffpro.com/6853/1633936074823.png)
 
 ## View Affiliate Settings
 
-In the Settings tab, you set up and edit the affiliate's profile settings. You can edit the affiliate's payment settings, profile details, email address and password. 
+In the Settings tab, you set up and edit the affiliate's profile settings. You can edit the affiliate's payment settings, profile details, email address, and password. 
 
 ![](https://creatives.goaffpro.com/6853/1633936327975.png)
 
