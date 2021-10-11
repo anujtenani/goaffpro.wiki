@@ -1,6 +1,6 @@
 GoAffPro provides you with the option to set up different kinds of commissions:
 
-## 1. Default Commission
+## Default Commission
 
 The default commission applies to all the affiliates and products. You can set this up from the Commissions > Default Commissions section.
 
@@ -8,7 +8,7 @@ Click on **Change** and set the commission rate. You can also set a flat rate co
 
 ![](https://creatives.goaffpro.com/6853/1633930886020.png)
 
-## 2. Product Commission
+## Product Commission
 
 The product commission option allows you to set up different commission rates for different products. You can click on **New Product Commission** to set up commission rates for products. 
 
@@ -18,7 +18,7 @@ You can also set a specific product commission for an affiliate (by selecting an
 
 ![](https://creatives.goaffpro.com/6853/1633931221632.png)
 
-## 3. Collection Commission
+## Collection Commission
 
 The collection commission option allows you to set up different commission rates for collections or categories of products. You can click on **New Collection Commission** to set up commission rates for collections.
 
@@ -28,7 +28,7 @@ Here, you can select the collection, and set the commission rate for it. (You ca
 
 ![](https://creatives.goaffpro.com/6853/1633931603134.png)
 
-## 4. Fixed Commission (Royalties)
+## Fixed Commission (Royalties)
 
 You can set up fixed commissions (royalties) for affiliates. This will allow the affiliate to earn the commission, regardless of who refers the sale. (You also have the option to set this to apply on all sales, referred sales, or non referred sales)
 
