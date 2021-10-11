@@ -10,9 +10,9 @@ After doing this, you will be able to manually approve/reject affiliates from th
 
 ## Disable Commission for Self Referral
 
-To disable commission for self referral, go to Settings > General > Sales > Enable the "Disable commission for Self Referral" option
+To disable commission for self-referral, go to Settings > General > Sales > Enable the "Disable commission for Self Referral" option
 
-After doing this, affiliates will not earn any commission on their self purchases. 
+After doing this, affiliates will not earn any commission on their self-purchases. 
 
 ![](https://creatives.goaffpro.com/6853/1633940091043.png)
 
