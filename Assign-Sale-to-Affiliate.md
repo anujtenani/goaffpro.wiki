@@ -14,7 +14,7 @@ To create a new sale for an affiliate, you can go to the Sales > All Sales tab >
 
 ![](https://creatives.goaffpro.com/6853/1633938343615.png)
 
-After this, you can set up the details for the sale. You can select the affiliate, set the commission and set up other details of the order.
+After this, you can set up the details for the sale. You can select the affiliate, set the commission, and set up other details of the order.
 
 ![](https://creatives.goaffpro.com/6853/1633938419899.png)
 
