@@ -22,7 +22,7 @@ The newly assigned coupon code will appear in the coupons table
 
 ## Create Custom Coupons for Affiliates
 
-If you want to create custom coupons for affiliate (with different discount values), you can create the discount code in the discounts section of your store and then assign that code to the affiliate within our app. 
+If you want to create custom coupons for affiliates (with different discount values), you can create the discount code in the discounts section of your store and then assign that code to the affiliate within our app. 
 
 To assign such a code to the affiliate, click on **Assign coupon to affiliate**
 
