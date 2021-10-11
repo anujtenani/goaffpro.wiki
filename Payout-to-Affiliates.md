@@ -1,8 +1,8 @@
-## There are two way to pay your affiliates:
+## There are two ways to pay your affiliates:
 
 ### 1. You can pay the affiliate outside the app, and then mark it as paid within GoAffPro.
 
-To do this, you can go to the Payouts > Pending Payments tab > Click on Mark Paid (you will be doing this, after you make the payment to the affiliate outside of the app) 
+To do this, you can go to the Payouts > Pending Payments tab > Click on Mark Paid (you will be doing this after you make the payment to the affiliate outside of the app) 
 
 [Video Instructions](https://www.youtube.com/watch?v=dFbss8FJMJw)
 
