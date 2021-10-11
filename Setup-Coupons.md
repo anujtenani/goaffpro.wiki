@@ -6,7 +6,7 @@ You can click on **Change** and set up the discount value and other coupon code 
 
 ![](https://creatives.goaffpro.com/6853/1633934711298.png)
 
-## Assign Coupons to Affiliate
+## Assign Coupons to Affiliates
 
 If you want to assign a coupon to an affiliate manually, you can do that too. Click on **Assign coupon to affiliate**
 
