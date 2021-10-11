@@ -15,7 +15,8 @@ Select type as "Subdomain of goaffpro" > Set the portal name > Click on **Submit
 * Select type as "Subdomain of your shop" > Set the portal name > Click on **Submit**
 
 * After this, you will also need to create a CNAME record in your domain provider's dashboard with the values:
-Name: affiliates (or the name you set)
+
+Name: affiliates (or the name you set)<br>
 Points to: partners.goaffpro.com
 
 After creating the CNAME record, the portal will start working with the new domain name.
@@ -24,5 +25,5 @@ Here is a guide for this: https://app.goaffpro.com/extras/cname_guide/yourstore
 
 (if you aren't sure how to do this, you can provide the values to the customer support of your domain provider and ask them to create the CNAME for you)
 
-![](https://creatives.goaffpro.com/6853/1633948035137.png)
+![](https://creatives.goaffpro.com/6853/1633948466636.png)
 
