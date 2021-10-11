@@ -28,7 +28,7 @@ Here, you can select the collection, and set the commission rate for it. (You ca
 
 ![](https://creatives.goaffpro.com/6853/1633931603134.png)
 
-## 4. Fixed Commissions (Royalties)
+## 4. Fixed Commission (Royalties)
 
 You can set up fixed commissions (royalties) for affiliates. This will allow the affiliate to earn the commission, regardless of who refers the sale. (You also have the option to set this to apply on all sales, referred sales, or non referred sales)
 
