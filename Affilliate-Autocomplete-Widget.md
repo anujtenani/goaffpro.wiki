@@ -1,6 +1,3 @@
-# Preview
-![Preview](https://i.imgur.com/ZEjxLaj.gif)
-
 # Installation notes
 The place where you want to add the widget, add the following code
 
@@ -47,6 +44,9 @@ changeBtnText | Text of the change button
 ## Tips:
 - The widget is a renders just a plain input box. You will need to add the surrounding styles, labels etc. yourselves
 - For shopify, enclose the code in `{% raw %}` `{% endraw %}` tags
+
+## Preview
+[Preview](https://i.imgur.com/ZEjxLaj.gif)
 
 ## Sample implementation
 https://goaffprotest1.myshopify.com/collections/frontpage/products/short-sleeve-t-shirt
