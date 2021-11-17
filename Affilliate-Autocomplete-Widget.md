@@ -1,3 +1,6 @@
+# Preview
+![Preview](https://i.imgur.com/ZEjxLaj.gif)
+
 # Installation notes
 The place where you want to add the widget, add the following code
 
