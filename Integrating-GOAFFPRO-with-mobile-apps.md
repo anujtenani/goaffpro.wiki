@@ -52,4 +52,25 @@ See here
 https://www.npmjs.com/package/react-native-goaffpro
 
 
-## Integrate on android via Java
+## Integrate on android via native plugins
+Though at this stage, we don't have native SDK, but the integration can be easily built using the goaffpro API
+
+## The process flow of integration
+
+1. User clicks on https://store.com/?ref=tom
+Note: here the referral code is "tom"
+
+2. The phone opens the store.com's MOBILE APP
+
+3. The mobile app then looks at the opening "intent". The app sees the intent URL was https://store.com/?ref=tom and extracts the ref query parameter value from the URL = tom. The app then stores the value in mobile phone storage/sqlitedatabase etc. for later use
+ 
+From this point, the mobile app vendor can take any one of the following actions
+
+a) When the user completes the checkout, adds "tom" as an ORDER TAG (via the Shopify's ORDERS API)
+b) When the user completes the checkout, add "tom" as  a NOTE_ATTRIBUTE (with name = ref, value = tom) (via the Shopify's ORDERS API)
+c) Pass the order data via HTTPS call to API https://api.goaffpro.com/v1/sdk/track/conversion endpoint. (https://api.goaffpro.com/docs/admin/#/sdk/post_sdk_track_conversion)
+
+That's it. The integration is now complete
+
+
+
