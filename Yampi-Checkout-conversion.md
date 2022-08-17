@@ -15,13 +15,13 @@ The code looks something like this
 Also paste the following code in there
 
 ```
-<script type="text/javascript">goaffproTrackConversion('last_order')</script>
+<script type="text/javascript">window.goaffpro_order = {id:'last_order'}</script>
 ```
 
 Once you paste both the items, the code will look something like below
 ```
 <script type="text/javascript" src="https://api.goaffpro.com/loader.js?shop=your-my-shopify-url"></script>
-<script type="text/javascript">goaffproTrackConversion('last_order')</script>
+<script type="text/javascript">window.goaffpro_order = {id:'last_order'}</script>
 ```
 
 That's it. YAMPI CHECKOUT integration is now complete
