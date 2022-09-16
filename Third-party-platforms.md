@@ -14,7 +14,7 @@ Order Information
 | {{ order.shipping_total }} | This will display the total shipping cost. |
 | {{ order.tax_total }} | This will display the order's total tax. |
 
-Code for order thank you page
+Code for order thank you page. To be added in  **Success Page: body**
 
 Reference : https://artstorefrontssupport.zendesk.com/hc/en-us/articles/115006015767-How-To-Implement-Affiliate-Tracking-Variables
 
