@@ -1,27 +1,11 @@
 
-Compatibility code for YAMPI CHECKOUT
+1. Open Goaffpro admin panel.
+2. Open Settings -> Integrations tab -> Yampi checkout integration section
+3. Follow the instructions to complete the integration.
 
 
-1. Open Settings -> Advanced Settings tab -> Third party tracking
-2. Turn the option ON, then copy the code
-The code looks something like this
-```
-<script type="text/javascript" src="https://api.goaffpro.com/loader.js?shop=your-my-shopify-url"></script>
-```
-3. Paste the code in the YAMPI Checkout `Additional Scripts` area
+<img width="100%" alt="Screenshot 2022-12-18 at 9 36 24 AM" src="https://user-images.githubusercontent.com/1143211/208280848-61f007d1-9e9c-4ae7-8edd-903836c3098d.png">
 
-![](https://i.imgur.com/gt88mFF.png)
-
-Also paste the following code in there
-
-```
-<script type="text/javascript">window.goaffpro_order = {id:'last_order'}</script>
-```
-
-Once you paste both the items, the code will look something like below
-```
-<script type="text/javascript" src="https://api.goaffpro.com/loader.js?shop=your-my-shopify-url"></script>
-<script type="text/javascript">setTimeout(function(){window.goaffpro_order = {id:'last_order'}}, 3000)</script>
-```
+<img width="100%" alt="Screenshot 2022-12-18 at 9 36 40 AM" src="https://user-images.githubusercontent.com/1143211/208280844-671acdd4-882f-4d43-91e8-d08b03943e66.png">
 
 That's it. YAMPI CHECKOUT integration is now complete
