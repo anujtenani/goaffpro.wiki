@@ -1,10 +1,9 @@
-
 Source
 https://support.subbly.co/growth-tools/adding-conversion-tracking-to-the-checkouts
 
 ```html
 <script type="text/javascript">
-var goaffproOrder = {
+window.goaffpro_order = {
   id:"{{order.id}}",
   total:"{{order.amount}}",
   currency:"{{order.currency}}",
@@ -15,7 +14,14 @@ var goaffproOrder = {
     email:"{{customer.email}}"
   }  
 }
-goaffproTrackConversion(goaffproOrder)
+if(typeof goaffproTrackConversion !== "undefined"){
+        goaffproTrackConversion(window.goaffpro_order);
+   }else if(window.top !== window.self){
+        //embedded within an iframe
+       window.top.postMessage({
+           goaffproOrder: window.goaffpro_order
+      },'*')
+}
 </script>
 
 ```
