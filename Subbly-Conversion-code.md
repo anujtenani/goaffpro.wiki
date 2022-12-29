@@ -3,6 +3,7 @@ https://support.subbly.co/growth-tools/adding-conversion-tracking-to-the-checkou
 
 1. Go [here](https://www.subbly.co/admin/marketing/conversion-tracking)
 2. Paste the code below in the blank field.
+![](https://files.helpdocs.io/h1fi47vfhz/articles/l76o6xf02j/1645965131337/image.png)
 3. Click save, and you're done!
 
 ```html
