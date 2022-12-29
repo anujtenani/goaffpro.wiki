@@ -1,6 +1,10 @@
 Source
 https://support.subbly.co/growth-tools/adding-conversion-tracking-to-the-checkouts
 
+1. Go [here](https://www.subbly.co/admin/marketing/conversion-tracking)
+2. Paste the code below in the blank field.
+3. Click save, and you're done!
+
 ```html
 <script type="text/javascript">
 window.goaffpro_order = {
