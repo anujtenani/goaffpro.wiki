@@ -35,7 +35,7 @@ See example code for
 ### Extended Order schema for conversion tracking
 
 ```javascript
-var goaffproOrder = {
+window.goaffpro_order = {
     id:'1001', // the internal order ID of your system (useful if you are using REST JSON file)
     number:'#1001', // human readable order number displayed to the admins
     total: 1000, // the order total (the final amount that the customer paid)
@@ -68,8 +68,9 @@ var goaffproOrder = {
    commission: 45, // (not recommended) specify the commission to be given for this order
    delay: 60000, // the amount in milliseconds to delay the processing of this order. This is use full for up-sell where the second conversion event should take preference over the first order. So send the first conversion event with a suitable delay parameter
 }
-
-goaffproTrackConversion(goaffproOrder);
+if(typeof window.goaffproTrackConversion !== "undefined"){
+  window.goaffproTrackConversion(window.goaffpro_order)
+}
 ``` 
 
 
