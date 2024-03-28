@@ -1,4 +1,4 @@
-```javascript
+```html
 <script type="text/javascript">
 try {
 
@@ -25,10 +25,11 @@ try {
       Order, OrderDetails
     }
   }
+  if(typeof window.goaffproTrackConversion !== "undefined"){
+    window.goaffproTrackConversion(window.goaffpro_order)
+  }
+
 }
 catch(e) {}
-if(typeof window.goaffproTrackConversion !== "undefined"){
-  window.goaffproTrackConversion(window.goaffpro_order)
-}
 </script>
 ```
