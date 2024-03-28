@@ -1,3 +1,4 @@
+```javascript
 <script type="text/javascript">
 try {
 
@@ -26,4 +27,8 @@ try {
   }
 }
 catch(e) {}
+if(typeof window.goaffproTrackConversion !== "undefined"){
+  window.goaffproTrackConversion(window.goaffpro_order)
+}
 </script>
+```
