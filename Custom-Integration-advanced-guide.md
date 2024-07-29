@@ -11,6 +11,9 @@ Basic integration requires that you add the code at two places in your e-commerc
 ```
 The aforementioned script automatically keeps track of your affiliate's links
 
+You can find the `general tracking code` in `Settings` -> `Advanced settings` tab -> `Third party tracking` section
+
+
 
 2. The `conversion tracking code` which needs to be added to the CONVERSION EVENT or the ORDER THANK YOU PAGE of your e-commerce store. Add this code AFTER the `general tracking code`. 
 ```html
