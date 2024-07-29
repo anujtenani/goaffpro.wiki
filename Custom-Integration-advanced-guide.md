@@ -17,7 +17,8 @@ The aforementioned script automatically keeps track of your affiliate's links
 <script type="text/javascript">
 var goaffproOrder = {
    number:'#1001',
-   total:1000
+   total:1000,
+   forceSDK:true, // use this parameter to process this order as a CUSTOM ORDER (bypasses platform order enrichment)
 }
 goaffproTrackConversion(goaffproOrder)
 </script>
@@ -36,6 +37,7 @@ See example code for
 
 ```javascript
 window.goaffpro_order = {
+
     id:'1001', // the internal order ID of your system (useful if you are using REST JSON file)
     number:'#1001', // human readable order number displayed to the admins
     total: 1000, // the order total (the final amount that the customer paid)
@@ -65,7 +67,8 @@ window.goaffpro_order = {
         }
     ],
    status:"approved",
-   commission: 45, // (not recommended) specify the commission to be given for this order
+   forceSDK:true, // use this parameter to process this order as a CUSTOM ORDER (bypasses platform order enrichment 
+  commission: 45, // (not recommended) specify the commission to be given for this order
    delay: 60000, // the amount in milliseconds to delay the processing of this order. This is use full for up-sell where the second conversion event should take preference over the first order. So send the first conversion event with a suitable delay parameter
 }
 if(typeof window.goaffproTrackConversion !== "undefined"){
