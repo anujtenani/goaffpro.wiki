@@ -80,10 +80,6 @@
     "updated_at": "2023-01-02T00:00:00Z",
     "sub_id": "sub123",
     "conversion_source": "source123",
-    "metadata": {
-      "key1": "value1",
-      "key2": "value2"
-    }
   }
 }
 ```
