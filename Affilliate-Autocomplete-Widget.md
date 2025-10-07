@@ -11,7 +11,7 @@ The place where you want to add the widget, add the following code
     },
     blocked_elements:['#add_to_cart', '#buy_now', '#checkout'],
     searchIn:'name,company_name',
-    resultFields:'name, company_name,address_1, city',
+    resultFields:'name,company_name,address_1,city,ref_code',
     itemHtml:`<div>
         <strong>{{name}}</strong>
         <p>{{company_name}}</p>
