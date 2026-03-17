@@ -86,3 +86,33 @@
 ```
 
 
+### Payout Webhooks (payout/after, payout/request)
+
+```json
+{
+  "data": {
+    "affiliate": {
+      "id": 123,
+      "name": "John Doe",
+      "email": "john@example.com"
+    },
+    "id": 9876,
+    "amount": 150.75,
+    "currency": "USD",
+    "payment_method": "bank_transfer",
+    "payment_details": {
+      "account_name": "John Doe",
+      "account_number": "******7890",
+      "bank_name": "Chase Bank"
+    },
+    "created_at": "2026-03-15T10:30:00.000Z"
+  },
+  "webhook": {
+    "topic": "payout.created",
+    "url": "https://example.com/webhook-endpoint"
+  }
+}
+```
+
+
+
