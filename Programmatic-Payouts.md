@@ -119,6 +119,8 @@ Derive the `amount` in items array by adding up the amounts from the transaction
 | `store_credit` | Issue as a store credit discount code                            |
 | _(omitted)_    | Manual payout — marks transactions as paid without sending money |
 
+**`encryption_key`** wallet password if paying via PayPal or Venmo
+
 **`discount_config`** (only for `store_credit`)
 
 ```json
