@@ -1,85 +1,97 @@
-# 🧩 How to Format Your Postback URL for Affiliate Tracking
+# 🧩 Configuring Postback URLs for Affiliate Tracking
 
-Postback URLs allow you to receive real-time notifications whenever an
-order is tracked.\
-You can add dynamic variables to your URL so that each postback includes
-useful order and click data.
+Postback URLs let your system receive real-time conversion notifications whenever an order is tracked through your affiliate program.
 
-Below are the supported variables and how to use them.
+You can include dynamic variables in the URL to automatically send order details, attribution data, and custom tracking parameters with every postback request.
 
-------------------------------------------------------------------------
+---
 
-## 🔧 Supported Variables
+# 🔧 Supported Variables
 
-  -----------------------------------------------------------------------
-  Variable                    Description
-  --------------------------- -------------------------------------------
-  `{{order.number}}`          The order number
+| Variable | Description |
+|---|---|
+| `{{order.number}}` | The order number |
+| `{{order.amount}}` | Total order amount |
+| `{{order.commission}}` | Commission generated for the order |
+| `{{link.query.param}}` | Value of a query parameter from the referral link (replace `param` with the actual parameter name) |
+| `{{link.hash}}` | Link hash parameter |
+| `{{link.path}}` | Link path parameter |
 
-  `{{order.amount}}`          Total order amount
 
-  `{{order.commission}}`      Commission generated for the order
+---
 
-  `{{link.query.param}}`      Query parameter from the referral link
-                              (replace **param** with your chosen
-                              parameter name)
+# 📌 Basic Example
 
-  `{{link.hash}}`             Link hash parameter
+Send the order number and amount in the postback:
 
-  `{{link.path}}`             Link path parameter
+```text
+https://yourpostback.com?number={{order.number}}&amount={{order.amount}}
+```
 
-  `{{link.sub_id}}`           Link `sub_id` parameter
-  -----------------------------------------------------------------------
+---
 
-------------------------------------------------------------------------
+# 📌 Include Commission Data
 
-## 📌 Example 1: Basic Postback URL
+```text
+https://yourdomain.com/postback?order={{order.number}}&amount={{order.amount}}&commission={{order.commission}}
+```
 
-Send order number and amount:
+---
 
-    https://yourpostback.com?number={{order.number}}&amount={{order.amount}}
+# 📌 Capture Custom Query Parameters
 
-------------------------------------------------------------------------
+If your incoming affiliate traffic contains additional URL parameters, you can forward those values in your postback.
 
-## 📌 Example 2: Include Commission Generated
+For example, if the visitor lands using:
 
-    https://yourdomain.com/postback?order={{order.number}}&amt={{order.amount}}&comm={{order.commission}}
+```text
+https://store.com/?ref=abc&campaign=summer
+```
 
-------------------------------------------------------------------------
+You can access the `campaign` parameter using:
 
-## 📌 Example 3: Send Custom Query Parameter From Referral Link
+```text
+{{link.query.campaign}}
+```
 
-If your affiliate link looks like:
+Example postback:
 
-    https://yourstore.com?campaign=summer
+```text
+https://yourpostback.com?order={{order.number}}&campaign={{link.query.campaign}}
+```
+---
 
-You can capture it using:
+# 📌 Advanced Example: Passing Through Arbitrary Tracking Parameters
 
-    https://yourpostback.com?order={{order.number}}&campaign={{link.query.campaign}}
+If traffic arrives using a URL like:
 
-------------------------------------------------------------------------
+```text
+https://store.com/?ref=abc&click_id=click-id-here&variable_a=some-other-variable
+```
 
-## 📌 Example 4: Using Sub ID Tracking
+You can access those values in your postback using:
 
-    https://track.me/postback?order={{order.number}}&subid={{link.sub_id}}
+```text
+{{link.query.click_id}}
+```
 
-------------------------------------------------------------------------
+and
 
-## 📌 Example 5: Send All Available Data
+```text
+{{link.query.variable_a}}
+```
 
-    https://yourpostback.com?
-    order={{order.number}}
-    &amount={{order.amount}}
-    &commission={{order.commission}}
-    &subid={{link.sub_id}}
-    &hash={{link.hash}}
-    &path={{link.path}}
+Example:
 
-------------------------------------------------------------------------
+```text
+https://yourpostback.com?order={{order.number}}&click_id={{link.query.click_id}}&variable_a={{link.query.variable_a}}
+```
 
-## Notes
+---
 
--   Make sure your URL is properly URL-encoded if you add special
-    characters.
--   Variables are automatically replaced with actual values before the
-    postback is fired.
+# 📝 Notes
+
+- Variables are automatically replaced with real order and tracking data before the postback request is sent.
+- You can pass through any custom query parameter using the `{{link.query.PARAM_NAME}}` format.
+- Ensure your postback URL is properly URL-encoded if you include special characters or nested URLs.
+- Missing query parameters will typically resolve to an empty value.
