@@ -73,6 +73,7 @@ window.goaffpro_order = {
    forceSDK:true, // use this parameter to process this order as a CUSTOM ORDER (bypasses platform order enrichment 
   commission: 45, // (not recommended) specify the commission to be given for this order
    delay: 60000, // the amount in milliseconds to delay the processing of this order. This is use full for up-sell where the second conversion event should take preference over the first order. So send the first conversion event with a suitable delay parameter
+  ref:"referral-code" // optional. Normally this is auto collected. Useful if you want to explicitly pass referral code for conversion
 }
 if(typeof window.goaffproTrackConversion !== "undefined"){
   window.goaffproTrackConversion(window.goaffpro_order)
